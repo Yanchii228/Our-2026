@@ -52,7 +52,7 @@ const CONFIG = {
       id: "chau-giang",
       name: "Châu Giang",
       role: "Cho các chị bánh với..",
-      email: "hikariyanchii222888@gmail.com",
+      email: "chaugiang15113@gmail.com",
       color: "#E0F2FF",
       accent: "#479AE0",
       defaultAvatar: "🐻"
