@@ -65,9 +65,9 @@ const CONFIG = {
   // gửi trên trang quản trị tài khoản EmailJS nếu bạn bật chế độ này.
   emailjs: {
     endpoint: "https://api.emailjs.com/api/v1.0/email/send",
-    serviceId: "YOUR_SERVICE_ID",
-    templateId: "YOUR_TEMPLATE_ID",
-    publicKey: "YOUR_PUBLIC_KEY"
+    serviceId: "service_4za5yxm",
+    templateId: "template_iifiyuf",
+    publicKey: "AW65wXnqsks2RDdXM"
   }
 };
 
@@ -755,9 +755,8 @@ function buildAllDispatches() {
   ];
 }
 
-/* ================= Màn xem lại & chọn chế độ gửi ================= */
+/* ================= Màn xem lại & gửi ================= */
 function renderReview() {
-  const me = getMember(state.memberId);
   document.getElementById("review-sender-info").textContent =
     `${state.avatar} Người viết: ${getSenderDisplayName()} • Email nhận thư của mày: ${state.email}`;
 
@@ -800,37 +799,7 @@ function renderReview() {
     });
   });
 
-  const ready = isEmailJsReady();
-  const emailJsNote = document.getElementById("emailjs-status-note");
-  const modeEmailJsInput = document.getElementById("mode-emailjs");
-  if (ready) {
-    emailJsNote.textContent = "Đã kết nối EmailJS! Bấm gửi là tự động bay riêng từng lá thư. (Hãy tắt/hạn chế lưu lịch sử trên trang quản trị nếu muốn riêng tư tối đa nha)";
-    modeEmailJsInput.disabled = false;
-  } else {
-    emailJsNote.textContent = "Chưa điền mã EmailJS trong script.js nên đang tạm dùng chế độ mở Gmail trực tiếp.";
-    modeEmailJsInput.disabled = true;
-    state.sendMode = "manual";
-  }
-
-  document.getElementById("mode-manual").checked = state.sendMode === "manual";
-  document.getElementById("mode-emailjs").checked = state.sendMode === "emailjs";
-  updateModeCardHighlight();
   showError("review-error", "");
-
-  if (me && !ready && CONFIG.members.some((m) => !isValidEmail(getEffectiveEmail(m)))) {
-    document.getElementById("emailjs-status-note").textContent +=
-      " (Gái nhớ điền đủ 5 email trong CONFIG.members trước khi gửi link cho chị em nha!!!)";
-  }
-}
-
-function updateModeCardHighlight() {
-  const isManual = document.getElementById("mode-manual").checked;
-  state.sendMode = isManual ? "manual" : "emailjs";
-  document.getElementById("mode-card-manual").classList.toggle("active", isManual);
-  document.getElementById("mode-card-emailjs").classList.toggle("active", !isManual);
-  document.getElementById("btn-send-now").textContent = isManual
-    ? "Tạo phong thư gửi qua Gmail 🔒"
-    : "Niêm phong & Gửi tự động 💌";
 }
 
 /* ================= Gửi qua EmailJS ================= */
@@ -1246,9 +1215,6 @@ function bindEvents() {
     showScreen("screen-part1");
   });
 
-  document.getElementById("mode-manual").addEventListener("change", updateModeCardHighlight);
-  document.getElementById("mode-emailjs").addEventListener("change", updateModeCardHighlight);
-
   document.getElementById("btn-review-back").addEventListener("click", () => {
     currentRecipientIndex = getOtherMembers().length - 1;
     renderPart3();
@@ -1256,7 +1222,7 @@ function bindEvents() {
   });
 
   document.getElementById("btn-send-now").addEventListener("click", () => {
-    if (state.sendMode === "emailjs" && isEmailJsReady()) {
+    if (isEmailJsReady()) {
       handleAutoSendEmailJs();
     } else {
       openManualDoneScreen();
